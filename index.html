@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevLearn — Web Development Tutorials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- TOP NAVBAR -->
+<nav class="top-nav" id="topNav">
+  <div class="top-nav-inner">
+    <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">
+      <i class="bi bi-list"></i>
+    </button>
+    <a href="#" class="brand" onclick="loadPage('home')">
+      <span class="brand-icon">&lt;/&gt;</span>
+      <span class="brand-text">DevLearn</span>
+    </a>
+    <div class="search-wrap">
+      <i class="bi bi-search search-icon-inp"></i>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search topics…" autocomplete="off"/>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <div class="nav-pills-top">
+      <button class="nav-pill active" data-section="html" onclick="scrollToSection('html')">HTML</button>
+      <button class="nav-pill" data-section="css" onclick="scrollToSection('css')">CSS</button>
+      <button class="nav-pill" data-section="bootstrap" onclick="scrollToSection('bootstrap')">Bootstrap</button>
+      <button class="nav-pill" data-section="js" onclick="scrollToSection('js')">JavaScript</button>
+    </div>
+  </div>
+</nav>
+
+<!-- LAYOUT WRAPPER -->
+<div class="layout-wrapper" id="layoutWrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+
+      <!-- HTML Section -->
+      <div class="sidebar-section">
+        <button class="sidebar-cat html-cat" onclick="toggleCat('html-topics')">
+          <span class="cat-icon">📄</span> HTML
+          <i class="bi bi-chevron-down cat-arrow" id="arrow-html-topics"></i>
+        </button>
+        <ul class="topic-list" id="html-topics">
+          <li><a href="#" class="topic-link" onclick="loadPage('html-intro')">Introduction</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('html-tags')">Basic Tags</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('html-attributes')">Attributes</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('html-headings')">Headings & Paragraphs</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('html-links')">Links & Images</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('html-lists')">Lists</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('html-tables')">Tables</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('html-forms')">Forms</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('html-semantic')">Semantic Tags</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('html-media')">Media</a></li>
+        </ul>
+      </div>
+
+      <!-- CSS Section -->
+      <div class="sidebar-section">
+        <button class="sidebar-cat css-cat" onclick="toggleCat('css-topics')">
+          <span class="cat-icon">🎨</span> CSS
+          <i class="bi bi-chevron-down cat-arrow" id="arrow-css-topics"></i>
+        </button>
+        <ul class="topic-list" id="css-topics">
+          <li><a href="#" class="topic-link" onclick="loadPage('css-intro')">Introduction</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('css-selectors')">Selectors</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('css-colors')">Colors & Background</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('css-boxmodel')">Box Model</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('css-flexbox')">Flexbox</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('css-grid')">Grid</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('css-positioning')">Positioning</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('css-animations')">Animations</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('css-responsive')">Responsive Design</a></li>
+        </ul>
+      </div>
+
+      <!-- Bootstrap Section -->
+      <div class="sidebar-section">
+        <button class="sidebar-cat bs-cat" onclick="toggleCat('bs-topics')">
+          <span class="cat-icon">🅱️</span> Bootstrap
+          <i class="bi bi-chevron-down cat-arrow" id="arrow-bs-topics"></i>
+        </button>
+        <ul class="topic-list" id="bs-topics">
+          <li><a href="#" class="topic-link" onclick="loadPage('bs-intro')">Introduction</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('bs-grid')">Grid System</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('bs-navbar')">Navbar</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('bs-buttons')">Buttons</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('bs-cards')">Cards</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('bs-forms')">Forms</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('bs-modals')">Modals</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('bs-utilities')">Utilities</a></li>
+        </ul>
+      </div>
+
+      <!-- JS Section -->
+      <div class="sidebar-section">
+        <button class="sidebar-cat js-cat" onclick="toggleCat('js-topics')">
+          <span class="cat-icon">⚡</span> JavaScript
+          <i class="bi bi-chevron-down cat-arrow" id="arrow-js-topics"></i>
+        </button>
+        <ul class="topic-list" id="js-topics">
+          <li><a href="#" class="topic-link" onclick="loadPage('js-intro')">Introduction</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('js-variables')">Variables</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('js-datatypes')">Data Types</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('js-operators')">Operators</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('js-functions')">Functions</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('js-arrays')">Arrays & Objects</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('js-dom')">DOM Manipulation</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('js-events')">Events</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('js-es6')">ES6 Features</a></li>
+          <li><a href="#" class="topic-link" onclick="loadPage('js-async')">Async/Await</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+    <div class="content-inner" id="contentInner">
+      <!-- Content injected by JS -->
+    </div>
+
+    <!-- PREV / NEXT NAVIGATION -->
+    <div class="page-nav" id="pageNav" style="display:none;">
+      <button class="page-nav-btn" id="prevBtn" onclick="navigatePage(-1)">
+        <i class="bi bi-arrow-left"></i> Previous
+      </button>
+      <span class="page-nav-title" id="pageNavTitle"></span>
+      <button class="page-nav-btn" id="nextBtn" onclick="navigatePage(1)">
+        Next <i class="bi bi-arrow-right"></i>
+      </button>
+    </div>
+  </main>
+
+</div>
+
+<!-- TRY IT MODAL -->
+<div class="modal fade" id="tryItModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content try-modal">
+      <div class="modal-header try-modal-header">
+        <h5 class="modal-title"> Try It Yourself</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body try-modal-body">
+        <div class="try-editor-wrap">
+          <div class="try-editor-panel">
+            <div class="editor-label">
+              <i class="bi bi-code-slash"></i> Code Editor
+              <button class="run-btn" onclick="runCode()"><i class="bi bi-play-fill"></i> Run</button>
+            </div>
+            <textarea id="tryEditor" spellcheck="false"></textarea>
+          </div>
+          <div class="try-output-panel">
+            <div class="editor-label"><i class="bi bi-display"></i> Output Preview</div>
+            <iframe id="tryOutput" sandbox="allow-scripts"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
